@@ -60,6 +60,7 @@ jobs:
     # schedule nobody can trigger is only ever tested in the week it matters.
     if: github.event_name == 'schedule' || inputs.expiry_check
     runs-on: ubuntu-latest
+    timeout-minutes: 20  # GitHub's default is 6 hours; a hung Mac build would cost $22
     outputs:
       due: ${{ steps.ask.outputs.due }}
     steps:
@@ -87,6 +88,7 @@ jobs:
     # whose dependency was skipped is otherwise skipped too.
     if: ${{ !cancelled() && ((github.event_name != 'schedule' && !inputs.expiry_check) || needs.due.outputs.due == 'true') }}
     runs-on: macos-15
+    timeout-minutes: 20  # GitHub's default is 6 hours; a hung Mac build would cost $22
     steps:
       - uses: actions/checkout@v4
 
@@ -127,6 +129,7 @@ jobs:
           (github.event_name == 'workflow_dispatch' && inputs.upload) ||
           needs.due.outputs.due == 'true') }}
     runs-on: macos-15
+    timeout-minutes: 20  # GitHub's default is 6 hours; a hung Mac build would cost $22
     steps:
       - uses: actions/checkout@v4
 
@@ -195,6 +198,7 @@ jobs:
   render:
     if: github.event_name == 'workflow_dispatch' && inputs.render
     runs-on: macos-15
+    timeout-minutes: 20  # GitHub's default is 6 hours; a hung Mac build would cost $22
     steps:
       - uses: actions/checkout@v4
 
